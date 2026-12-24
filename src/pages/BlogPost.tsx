@@ -151,19 +151,6 @@ const BlogPost = () => {
               )}
             </div>
 
-            {/* AdSense placeholder - first ad */}
-            <div className="my-8 p-4 border border-dashed border-border rounded-lg text-center text-muted-foreground">
-              <p className="text-sm">Advertisement</p>
-              <ins
-                className="adsbygoogle"
-                style={{ display: "block" }}
-                data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"
-                data-ad-slot="xxxxxxxxxx"
-                data-ad-format="auto"
-                data-full-width-responsive="true"
-              ></ins>
-            </div>
-
             <div
               className="prose prose-invert max-w-none mb-12"
               dangerouslySetInnerHTML={{ 
@@ -173,19 +160,6 @@ const BlogPost = () => {
                 })
               }}
             />
-
-            {/* AdSense placeholder - second ad */}
-            <div className="my-8 p-4 border border-dashed border-border rounded-lg text-center text-muted-foreground">
-              <p className="text-sm">Advertisement</p>
-              <ins
-                className="adsbygoogle"
-                style={{ display: "block" }}
-                data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"
-                data-ad-slot="xxxxxxxxxx"
-                data-ad-format="auto"
-                data-full-width-responsive="true"
-              ></ins>
-            </div>
 
             {relatedPosts.length > 0 && (
               <div className="mt-16 pt-8 border-t border-border">

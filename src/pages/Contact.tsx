@@ -1,3 +1,4 @@
+import { contact } from '@/config/contact';
 import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -81,7 +82,7 @@ const Contact = () => {
   };
 
   const handleWhatsAppCall = () => {
-    const number = "923349650000";
+    const number = contact.whatsapp.split('/').pop();
     const text = `Hi, I am ${callForm.name || "a guest"} and I'd like to schedule a call at ${callForm.time || "a suitable time"}.`;
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank");
     setOpen(false);
@@ -89,7 +90,7 @@ const Contact = () => {
   };
 
   const handleCoffeeChat = () => {
-    const number = "923349650000";
+    const number = contact.whatsapp.split('/').pop();
     const text = "Hi! I'd love to have a virtual coffee chat ☕.";
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank");
   };
@@ -259,7 +260,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-bold uppercase tracking-widest text-xs text-foreground mb-1">Email</p>
-                    <p className="text-muted-foreground font-light text-sm">ctrlaltcreww@gmail.com</p>
+                    <p className="text-muted-foreground font-light text-sm"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
                   </div>
                 </div>
                 
@@ -269,7 +270,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-bold uppercase tracking-widest text-xs text-foreground mb-1">Phone</p>
-                    <p className="text-muted-foreground font-light text-sm">03349650000</p>
+                    <p className="text-muted-foreground font-light text-sm"><a href={contact.tel}>{contact.phone}</a></p>
                   </div>
                 </div>
                 
@@ -322,7 +323,7 @@ const Contact = () => {
                   variant="outline" 
                   className="w-full justify-start rounded-none border-2 border-border bg-background hover:border-primary hover:text-primary transition-colors h-14"
                 >
-                  <a href="mailto:ctrlaltcreww@gmail.com">
+                  <a href={`mailto:${contact.email}`}>
                     <Mail className="h-5 w-5 mr-4" />
                     <span className="font-bold uppercase tracking-widest text-xs">Direct Email</span>
                   </a>

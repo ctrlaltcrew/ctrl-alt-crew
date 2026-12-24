@@ -48,6 +48,10 @@ export type Database = {
           name: string
           email: string
           service: string
+          company: string | null
+          phone: string | null
+          budget: string | null
+          timeline: string | null
           message: string
           status: string
           created_at: string
@@ -57,6 +61,10 @@ export type Database = {
           name: string
           email: string
           service: string
+          company?: string | null
+          phone?: string | null
+          budget?: string | null
+          timeline?: string | null
           message: string
           status?: string
           created_at?: string

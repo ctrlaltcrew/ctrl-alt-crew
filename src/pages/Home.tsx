@@ -4,6 +4,7 @@ import { ArrowRight, Brain, Bot, Code } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import HeroKeys from '@/components/HeroKeys';
 
 const Home = () => {
   return (
@@ -16,49 +17,17 @@ const Home = () => {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]"></div>
         
         <div className="container relative z-10 px-4 flex flex-col items-center text-center">
-          <img 
-            src="/logo-stamp.png" 
-            alt="Software House" 
-            className="w-32 h-32 md:w-48 md:h-48 mb-8 dark:invert opacity-90 animate-[spin_30s_linear_infinite]"
-          />
-          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter text-foreground mb-6 uppercase leading-none">
-            CTRL ALT <br />
-            <span className="text-primary">CREW.</span>
+          <HeroKeys />
+          <p className="font-mono text-sm tracking-widest text-primary mb-4">CTRL ALT CREW</p>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-4xl mb-6">
+            Rebooting old ideas into bold AI-powered solutions
           </h1>
-          <p className="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto font-light tracking-wide mb-10">
-            A premium software house building highly polished, scalable, and intelligent digital experiences.
+          <p className="text-lg text-muted-foreground max-w-2xl mb-10">
+            A software house building AI, web, mobile and automation products.
           </p>
-          <div className="flex flex-col sm:flex-row gap-6">
-            <Button size="lg" className="text-lg px-8 py-6 rounded-none font-bold tracking-widest uppercase hover:bg-primary transition-colors">
-              <Link to="/contact">Start Project</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-none font-bold tracking-widest uppercase border-2 hover:bg-foreground hover:text-background transition-colors">
-              <Link to="/portfolio">View Work</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-24 bg-secondary border-y border-border">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="flex flex-col items-center justify-center p-8 bg-background border-2 border-border hover:border-primary transition-colors duration-300">
-              <h3 className="text-5xl md:text-7xl font-black text-foreground mb-2">100<span className="text-primary">+</span></h3>
-              <p className="text-xs md:text-sm tracking-widest uppercase text-muted-foreground font-bold mt-2">Projects</p>
-            </div>
-            <div className="flex flex-col items-center justify-center p-8 bg-background border-2 border-border hover:border-primary transition-colors duration-300">
-              <h3 className="text-5xl md:text-7xl font-black text-foreground mb-2">80<span className="text-primary">+</span></h3>
-              <p className="text-xs md:text-sm tracking-widest uppercase text-muted-foreground font-bold mt-2">Clients</p>
-            </div>
-            <div className="flex flex-col items-center justify-center p-8 bg-background border-2 border-border hover:border-primary transition-colors duration-300">
-              <h3 className="text-5xl md:text-7xl font-black text-foreground mb-2">15<span className="text-primary">+</span></h3>
-              <p className="text-xs md:text-sm tracking-widest uppercase text-muted-foreground font-bold mt-2">Countries</p>
-            </div>
-            <div className="flex flex-col items-center justify-center p-8 bg-background border-2 border-border hover:border-primary transition-colors duration-300">
-              <h3 className="text-5xl md:text-7xl font-black text-foreground mb-2">1<span className="text-primary">+</span></h3>
-              <p className="text-xs md:text-sm tracking-widest uppercase text-muted-foreground font-bold mt-2">Years</p>
-            </div>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button asChild size="lg"><Link to="/contact">Start a project</Link></Button>
+            <Button asChild size="lg" variant="outline"><Link to="/portfolio">See our work</Link></Button>
           </div>
         </div>
       </section>
@@ -74,7 +43,7 @@ const Home = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="rounded-none border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
+            <Card className="rounded-xl border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
               <CardContent className="p-10">
                 <Brain className="w-12 h-12 mb-8 text-foreground group-hover:text-primary transition-colors" />
                 <h3 className="text-2xl font-black mb-4 uppercase tracking-tight">AI & Data Science</h3>
@@ -84,7 +53,7 @@ const Home = () => {
               </CardContent>
             </Card>
             
-            <Card className="rounded-none border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
+            <Card className="rounded-xl border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
               <CardContent className="p-10">
                 <Code className="w-12 h-12 mb-8 text-foreground group-hover:text-primary transition-colors" />
                 <h3 className="text-2xl font-black mb-4 uppercase tracking-tight">Web Development</h3>
@@ -94,7 +63,7 @@ const Home = () => {
               </CardContent>
             </Card>
             
-            <Card className="rounded-none border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
+            <Card className="rounded-xl border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
               <CardContent className="p-10">
                 <Bot className="w-12 h-12 mb-8 text-foreground group-hover:text-primary transition-colors" />
                 <h3 className="text-2xl font-black mb-4 uppercase tracking-tight">Automation</h3>
@@ -119,7 +88,7 @@ const Home = () => {
           <Button 
             asChild 
             size="lg" 
-            className="bg-background text-foreground hover:bg-primary hover:text-primary-foreground text-xl px-12 py-8 rounded-none font-black tracking-widest uppercase transition-all duration-300"
+            className="bg-background text-foreground hover:bg-primary hover:text-primary-foreground text-xl px-12 py-8 rounded-xl font-black tracking-widest uppercase transition-all duration-300"
           >
             <Link to="/contact">Initialize Project</Link>
           </Button>

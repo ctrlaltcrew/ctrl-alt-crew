@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Github, Brain, Bot, Smartphone, ArrowRight } from 'lucide-react';
+import { Brain, Bot, Smartphone, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -62,27 +62,6 @@ const Portfolio = () => {
     }
   ];
 
-  const testimonials = [
-    {
-      name: "Sarah Chen",
-      role: "CTO, TechFlow",
-      quote: "Ctrl Alt Crew didn't just build our AI system, they made it so intuitive that our team actually enjoys using it. That's witchcraft.",
-      project: "SmartChat AI"
-    },
-    {
-      name: "Marcus Rodriguez", 
-      role: "Founder, GreenTech",
-      quote: "They turned our 'crazy idea' into a mobile app with 50k users. I'm pretty sure they're actual wizards.",
-      project: "EcoTrack"
-    },
-    {
-      name: "Dr. Emily Watson",
-      role: "Head of Data, FinFlow",
-      quote: "Finally, a team that speaks both human and machine. Our ML pipeline has been flawless for 8 months straight.",
-      project: "PredictaFlow"
-    }
-  ];
-
   return (
     <div className="min-h-screen bg-background font-sans">
       <Navigation />
@@ -96,7 +75,7 @@ const Portfolio = () => {
             Our <span className="text-primary">Work.</span>
           </h1>
           <p className="text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto font-light tracking-wide">
-            Real projects, real results, real satisfied clients (and yes, they actually paid us).
+            A look at what we build.
           </p>
         </div>
       </section>
@@ -150,48 +129,10 @@ const Portfolio = () => {
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-border">
-                      <Button asChild className="rounded-none font-bold uppercase tracking-widest w-full group-hover:bg-primary transition-colors">
-                        <a href={project.github} target="_blank" rel="noopener noreferrer">
-                          <Github className="h-4 w-4 mr-2" /> View Source Code
-                        </a>
-                      </Button>
-                    </div>
+
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-24 bg-secondary border-b-2 border-border">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b-2 border-border pb-8">
-            <h2 className="text-4xl md:text-6xl font-black tracking-tighter uppercase text-foreground">Feedback.</h2>
-            <p className="text-lg text-muted-foreground font-light mt-4 md:mt-0 max-w-md text-right">
-              Real feedback from humans who actually use our products.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="rounded-none border-2 border-border bg-background hover:border-primary transition-colors duration-300 group shadow-none">
-                <CardContent className="p-8 flex flex-col h-full">
-                  <div className="text-6xl font-serif text-primary opacity-50 mb-4 leading-none">"</div>
-                  <p className="text-foreground font-medium italic mb-8 flex-grow">
-                    {testimonial.quote}
-                  </p>
-                  <div className="border-t border-border pt-4">
-                    <p className="font-black text-foreground uppercase tracking-tight">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground uppercase tracking-widest mb-2">{testimonial.role}</p>
-                    <Badge variant="outline" className="rounded-none text-xs text-primary border-primary bg-primary/5">
-                      {testimonial.project}
-                    </Badge>
-                  </div>
-                </CardContent>
-              </Card>
             ))}
           </div>
         </div>
