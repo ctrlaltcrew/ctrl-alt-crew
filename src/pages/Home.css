@@ -1,10 +1,9 @@
-.motion-home { --background: 231 79% 52%; --foreground: 45 35% 93%; --primary: 17 100% 56%; --primary-foreground: 240 20% 6%; --accent: 231 70% 44%; --muted-foreground: 225 100% 90%; --border: 231 60% 65%; --secondary: 231 79% 42%; background: hsl(var(--background)); color: hsl(var(--foreground)); }
-.motion-home h1, .motion-home h2 { font-family: Outfit, sans-serif; font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; }
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+.motion-home { --background: 225 7% 12%; --foreground: 96 12% 95%; --primary: 45 100% 58%; --primary-foreground: 225 7% 12%; --accent: 225 7% 18%; --muted-foreground: 220 6% 70%; --border: 225 6% 25%; --secondary: 225 7% 10%; background: #1C1D20; color: #F2F4F1; font-family: Montserrat, sans-serif; }
+.motion-home h1, .motion-home h2 { font-family: Montserrat, sans-serif; font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; }
+.motion-home strong { display: block; font-weight: 700; color: #FFC928; }
 .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
-.line > span { display: block; animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.line + .line > span { animation-delay: 0.08s; }
-@keyframes rise { from { transform: translateY(110%) skewY(6deg); } }
-.tape { background: #FF5A1F; color: #0C0D12; transform: rotate(-2deg) scale(1.04); overflow: hidden; white-space: nowrap; }
-.tape > div { display: inline-block; animation: slide 22s linear infinite; }
-@keyframes slide { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .line > span, .tape > div { animation: none; } }
+.line > * { display: block; animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.line + .line > * { animation-delay: 0.12s; }
+@keyframes rise { from { transform: translateY(110%); } }
+@media (prefers-reduced-motion: reduce) { .line > * { animation: none; } }
