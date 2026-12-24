@@ -1,10 +1,10 @@
-import { Component, lazy, ReactNode, Suspense, useState } from 'react';
+import { Component, lazy, ReactNode, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import './Home.css';
 
-const World = lazy(() => import('@/components/3D/World'));
+const Keys = lazy(() => import('@/components/3D/Keys'));
 
 class Safe extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -12,56 +12,67 @@ class Safe extends Component<{ children: ReactNode }, { failed: boolean }> {
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-const services = [
-  { tag: '01 / INTELLIGENCE', title: 'AI & Data Science', text: 'Machine learning, RAG pipelines and chatbots built around your own data.', side: 'md:justify-end' },
-  { tag: '02 / PRODUCTS', title: 'Web & Mobile', text: 'Fast, responsive web applications and cross-platform mobile apps.', side: 'md:justify-start' },
-  { tag: '03 / FLOW', title: 'Automation', text: 'Workflow automation and integrations that remove repetitive work.', side: 'md:justify-end' },
+const chapters = [
+  { title: ['Ctrl. Alt.', 'Crew.'], text: 'We reboot old ideas into AI-powered software.' },
+  { title: ['AI that', 'does work.'], text: 'Machine learning, chatbots and search over your own documents.' },
+  { title: ['Sites that', 'ship.'], text: 'Web applications built to be fast on any screen.' },
+  { title: ['Busywork,', 'looped.'], text: 'Automation and integrations that take repetitive tasks off your team.' },
+  { title: ['Your turn.', 'Hit enter.'], text: 'Tell us what you want built.' },
 ];
 
-const Home = () => {
-  const [use3D] = useState(() =>
-    !matchMedia('(prefers-reduced-motion: reduce)').matches && !!document.createElement('canvas').getContext('webgl2'));
+const tape = 'AI and data science / web development / mobile apps / chatbots / automation / '.repeat(3);
 
+const Home = () => {
+  const [active, setActive] = useState(0);
+  const [still] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const chapter = useRef(0);
+  const track = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = track.current!;
+      const p = Math.min(1, Math.max(0, scrollY / (el.offsetHeight - innerHeight)));
+      chapter.current = Math.round(p * (chapters.length - 1));
+      setActive(chapter.current);
+    };
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
+
+  const c = chapters[active];
   return (
-    <div className="dark relative min-h-screen bg-[#05060A] text-foreground">
-      {use3D && (
-        <div className="fixed inset-0 z-0" aria-hidden="true">
-          <Safe><Suspense fallback={null}><World /></Suspense></Safe>
-        </div>
-      )}
+    <div className="motion-home dark">
       <Navigation />
-      <main className="relative z-10">
-        <section className="container mx-auto flex min-h-screen items-end px-4 pb-16 md:items-center md:pb-0">
-          <div className="max-w-2xl">
-            <p className="mb-4 font-mono text-sm tracking-[0.3em] text-primary">CTRL ALT CREW</p>
-            <h1 className="mb-6 text-5xl font-extrabold leading-[0.95] tracking-tight md:text-7xl xl:text-8xl">
-              Rebooting old ideas into <span className="bg-gradient-to-r from-[#0055FF] to-[#7FD4FF] bg-clip-text text-transparent">bold AI.</span>
-            </h1>
-            <p className="mb-8 max-w-lg text-lg text-muted-foreground">A software house building AI, web, mobile and automation products.</p>
-            <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="rounded-full px-8"><Link to="/contact">Start a project</Link></Button>
-              <Button asChild size="lg" variant="outline" className="rounded-full bg-white/5 px-8 backdrop-blur"><Link to="/portfolio">See our work</Link></Button>
+      <main>
+        <section ref={track} style={{ height: `${chapters.length * 100}vh` }}>
+          <div className="sticky top-0 h-screen overflow-hidden">
+            <div className="absolute inset-0" aria-hidden="true">
+              <Safe><Suspense fallback={null}><Keys chapter={chapter} still={still} /></Suspense></Safe>
+            </div>
+            <div className="container pointer-events-none relative mx-auto flex h-full items-end px-4 pb-14 md:items-center md:pb-0">
+              <div key={active} className="pointer-events-auto max-w-xl">
+                <h1 className="text-6xl md:text-7xl xl:text-8xl">
+                  {c.title.map((l) => <span className="line" key={l}><span>{l}</span></span>)}
+                </h1>
+                <p className="mt-6 max-w-sm text-lg">{c.text}</p>
+                <Link to="/contact" className="mt-8 inline-block rounded-md bg-[#F4F1E8] px-7 py-4 font-bold text-[#0C0D12] shadow-[0_6px_0_#0C0D12] transition active:translate-y-1.5 active:shadow-none">
+                  Start a project
+                </Link>
+              </div>
             </div>
           </div>
         </section>
-
-        {services.map((s) => (
-          <section key={s.title} className={`container mx-auto flex min-h-screen items-end px-4 pb-16 md:items-center md:pb-0 ${s.side}`}>
-            <div className="w-full max-w-md rounded-3xl border border-white/10 bg-black/50 p-8 shadow-[0_0_60px_-15px_#0055FF] backdrop-blur-xl">
-              <p className="mb-3 font-mono text-xs tracking-widest text-primary">{s.tag}</p>
-              <h2 className="mb-4 text-4xl font-extrabold tracking-tight">{s.title}</h2>
-              <p className="mb-6 text-muted-foreground">{s.text}</p>
-              <Link to="/services" className="font-semibold text-primary">Explore services →</Link>
-            </div>
-          </section>
-        ))}
-
-        <section className="container mx-auto flex min-h-screen flex-col items-center justify-end px-4 pb-24 text-center">
-          <h2 className="mb-8 text-5xl font-extrabold tracking-tight md:text-8xl">Press enter to build.</h2>
-          <Button asChild size="lg" className="rounded-full px-12 py-8 text-xl"><Link to="/contact">Start a project</Link></Button>
+        <div className="tape py-4 text-4xl font-extrabold md:text-6xl" aria-hidden="true"><div>{tape}</div><div>{tape}</div></div>
+        <section className="container mx-auto px-4 py-28">
+          <h2 className="text-6xl md:text-8xl">See what<br />we build.</h2>
+          <div className="mt-10 flex flex-wrap gap-8 text-xl font-bold underline underline-offset-8">
+            <Link to="/portfolio">Our work</Link>
+            <Link to="/services">All services</Link>
+          </div>
         </section>
       </main>
-      <div className="relative z-10"><Footer /></div>
+      <Footer />
     </div>
   );
 };

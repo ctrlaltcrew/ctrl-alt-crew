@@ -1,0 +1,10 @@
+.motion-home { --background: 231 79% 52%; --foreground: 45 35% 93%; --primary: 17 100% 56%; --primary-foreground: 240 20% 6%; --accent: 231 70% 44%; --muted-foreground: 225 100% 90%; --border: 231 60% 65%; --secondary: 231 79% 42%; background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.motion-home h1, .motion-home h2 { font-family: Outfit, sans-serif; font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; }
+.line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.line > span { display: block; animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.line + .line > span { animation-delay: 0.08s; }
+@keyframes rise { from { transform: translateY(110%) skewY(6deg); } }
+.tape { background: #FF5A1F; color: #0C0D12; transform: rotate(-2deg) scale(1.04); overflow: hidden; white-space: nowrap; }
+.tape > div { display: inline-block; animation: slide 22s linear infinite; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .line > span, .tape > div { animation: none; } }
