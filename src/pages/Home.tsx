@@ -1,101 +1,67 @@
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Brain, Bot, Code } from 'lucide-react';
+import { Component, lazy, ReactNode, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import HeroKeys from '@/components/HeroKeys';
+
+const World = lazy(() => import('@/components/3D/World'));
+
+class Safe extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
+const services = [
+  { tag: '01 / INTELLIGENCE', title: 'AI & Data Science', text: 'Machine learning, RAG pipelines and chatbots built around your own data.', side: 'md:justify-end' },
+  { tag: '02 / PRODUCTS', title: 'Web & Mobile', text: 'Fast, responsive web applications and cross-platform mobile apps.', side: 'md:justify-start' },
+  { tag: '03 / FLOW', title: 'Automation', text: 'Workflow automation and integrations that remove repetitive work.', side: 'md:justify-end' },
+];
 
 const Home = () => {
+  const [use3D] = useState(() =>
+    !matchMedia('(prefers-reduced-motion: reduce)').matches && !!document.createElement('canvas').getContext('webgl2'));
+
   return (
-    <div className="min-h-screen bg-background flex flex-col font-sans">
+    <div className="dark relative min-h-screen bg-[#05060A] text-foreground">
+      {use3D && (
+        <div className="fixed inset-0 z-0" aria-hidden="true">
+          <Safe><Suspense fallback={null}><World /></Suspense></Safe>
+        </div>
+      )}
       <Navigation />
-      
-      {/* Hero Section */}
-      <section className="relative flex-grow flex items-center justify-center min-h-[100svh] pt-20 overflow-hidden">
-        {/* Stark minimal grid background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]"></div>
-        
-        <div className="container relative z-10 px-4 flex flex-col items-center text-center">
-          <HeroKeys />
-          <p className="font-mono text-sm tracking-widest text-primary mb-4">CTRL ALT CREW</p>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-4xl mb-6">
-            Rebooting old ideas into bold AI-powered solutions
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mb-10">
-            A software house building AI, web, mobile and automation products.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg"><Link to="/contact">Start a project</Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/portfolio">See our work</Link></Button>
+      <main className="relative z-10">
+        <section className="container mx-auto flex min-h-screen items-end px-4 pb-16 md:items-center md:pb-0">
+          <div className="max-w-2xl">
+            <p className="mb-4 font-mono text-sm tracking-[0.3em] text-primary">CTRL ALT CREW</p>
+            <h1 className="mb-6 text-5xl font-extrabold leading-[0.95] tracking-tight md:text-7xl xl:text-8xl">
+              Rebooting old ideas into <span className="bg-gradient-to-r from-[#0055FF] to-[#7FD4FF] bg-clip-text text-transparent">bold AI.</span>
+            </h1>
+            <p className="mb-8 max-w-lg text-lg text-muted-foreground">A software house building AI, web, mobile and automation products.</p>
+            <div className="flex flex-wrap gap-4">
+              <Button asChild size="lg" className="rounded-full px-8"><Link to="/contact">Start a project</Link></Button>
+              <Button asChild size="lg" variant="outline" className="rounded-full bg-white/5 px-8 backdrop-blur"><Link to="/portfolio">See our work</Link></Button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Services Preview */}
-      <section className="py-32 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b-2 border-border pb-8">
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter uppercase">Expertise.</h2>
-            <Link to="/services" className="text-lg font-bold tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors flex items-center group mt-4 md:mt-0">
-              All Services <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-2 transition-transform" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="rounded-xl border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
-              <CardContent className="p-10">
-                <Brain className="w-12 h-12 mb-8 text-foreground group-hover:text-primary transition-colors" />
-                <h3 className="text-2xl font-black mb-4 uppercase tracking-tight">AI & Data Science</h3>
-                <p className="text-muted-foreground font-light leading-relaxed">
-                  Machine learning models and data pipelines engineered for real-world impact and massive scale.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="rounded-xl border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
-              <CardContent className="p-10">
-                <Code className="w-12 h-12 mb-8 text-foreground group-hover:text-primary transition-colors" />
-                <h3 className="text-2xl font-black mb-4 uppercase tracking-tight">Web Development</h3>
-                <p className="text-muted-foreground font-light leading-relaxed">
-                  High-performance, beautifully designed web applications built with modern frameworks and strict standards.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="rounded-xl border-2 border-border bg-transparent hover:border-primary transition-all duration-300 group">
-              <CardContent className="p-10">
-                <Bot className="w-12 h-12 mb-8 text-foreground group-hover:text-primary transition-colors" />
-                <h3 className="text-2xl font-black mb-4 uppercase tracking-tight">Automation</h3>
-                <p className="text-muted-foreground font-light leading-relaxed">
-                  Intelligent chatbots and workflow automation that eliminate operational bottlenecks seamlessly.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
+        {services.map((s) => (
+          <section key={s.title} className={`container mx-auto flex min-h-screen items-end px-4 pb-16 md:items-center md:pb-0 ${s.side}`}>
+            <div className="w-full max-w-md rounded-3xl border border-white/10 bg-black/50 p-8 shadow-[0_0_60px_-15px_#0055FF] backdrop-blur-xl">
+              <p className="mb-3 font-mono text-xs tracking-widest text-primary">{s.tag}</p>
+              <h2 className="mb-4 text-4xl font-extrabold tracking-tight">{s.title}</h2>
+              <p className="mb-6 text-muted-foreground">{s.text}</p>
+              <Link to="/services" className="font-semibold text-primary">Explore services →</Link>
+            </div>
+          </section>
+        ))}
 
-      {/* CTA Section */}
-      <section className="py-32 bg-foreground text-background">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-5xl md:text-7xl font-black mb-8 uppercase tracking-tighter">
-            Ready to <br className="md:hidden" /> Build?
-          </h2>
-          <p className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto font-light opacity-80">
-            Let's engineer the future of your business with high-end software solutions.
-          </p>
-          <Button 
-            asChild 
-            size="lg" 
-            className="bg-background text-foreground hover:bg-primary hover:text-primary-foreground text-xl px-12 py-8 rounded-xl font-black tracking-widest uppercase transition-all duration-300"
-          >
-            <Link to="/contact">Initialize Project</Link>
-          </Button>
-        </div>
-      </section>
-
-      <Footer />
+        <section className="container mx-auto flex min-h-screen flex-col items-center justify-end px-4 pb-24 text-center">
+          <h2 className="mb-8 text-5xl font-extrabold tracking-tight md:text-8xl">Press enter to build.</h2>
+          <Button asChild size="lg" className="rounded-full px-12 py-8 text-xl"><Link to="/contact">Start a project</Link></Button>
+        </section>
+      </main>
+      <div className="relative z-10"><Footer /></div>
     </div>
   );
 };
