@@ -1,0 +1,18 @@
+.keys3d { perspective: 900px; display: flex; justify-content: center; align-items: center; height: 15rem; }
+.keys3d span { display: flex; align-items: center; justify-content: center; width: 7rem; height: 7rem; margin: 0 .6rem; border-radius: 1.25rem; background: #F2F4F1; color: #1C1D20; font-weight: 700; font-size: 1.4rem; transform: rotateX(38deg) rotateZ(-10deg); box-shadow: 0 16px 0 #8d8f94, 0 40px 40px -10px #000; animation: tap 3.6s ease-in-out infinite; }
+.keys3d span:nth-child(2) { background: #FFC928; box-shadow: 0 16px 0 #a87f0d, 0 40px 40px -10px #000; animation-delay: .25s; }
+.keys3d span:nth-child(3) { animation-delay: .5s; }
+@keyframes tap { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 0 14px; } }
+.field { width: 100%; margin-top: .5rem; border-radius: .75rem; border: 1px solid rgb(255 255 255 / .18); background: #17181B; padding: .9rem 1rem; color: #F2F4F1; transition: border-color .25s, box-shadow .25s, transform .25s; }
+.field:focus { outline: none; border-color: #FFC928; box-shadow: 0 0 0 3px rgb(255 201 40 / .25); transform: translateY(-2px); }
+.chip span { display: block; cursor: pointer; border-radius: 999px; border: 1px solid rgb(255 255 255 / .22); padding: .6rem 1.1rem; font-size: .9rem; transition: transform .25s, background-color .25s, color .25s; }
+.chip span:hover { transform: translateY(-3px); border-color: #FFC928; }
+.chip input:checked + span { background: #FFC928; border-color: #FFC928; color: #1C1D20; font-weight: 600; }
+.chip input:focus-visible + span { outline: 2px solid #F2F4F1; outline-offset: 3px; }
+.enter { width: 100%; border-radius: 1rem; background: #FFC928; color: #1C1D20; padding: 1.25rem; font-size: 1.15rem; font-weight: 700; box-shadow: 0 9px 0 #a87f0d; transition: transform .1s, box-shadow .1s, filter .2s; }
+.enter:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 11px 0 #a87f0d; }
+.enter:active { transform: translateY(8px); box-shadow: 0 1px 0 #a87f0d; }
+.enter:disabled { opacity: .6; cursor: wait; }
+.sent { animation: flipin .8s cubic-bezier(.34,1.4,.64,1); }
+@keyframes flipin { from { transform: perspective(900px) rotateY(-90deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .keys3d span, .sent { animation: none; } .field, .chip span, .enter { transition: none; } }
