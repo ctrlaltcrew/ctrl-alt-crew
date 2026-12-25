@@ -16,3 +16,20 @@
 .sent { animation: flipin .8s cubic-bezier(.34,1.4,.64,1); }
 @keyframes flipin { from { transform: perspective(900px) rotateY(-90deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .keys3d span, .sent { animation: none; } .field, .chip span, .enter { transition: none; } }
+
+/* Three-step form and live 3D ticket */
+.stage { perspective: 1400px; }
+.step { animation: swing .6s cubic-bezier(.2,.9,.25,1.2); transform-origin: left center; }
+@keyframes swing { from { opacity: 0; transform: rotateY(28deg) translateX(60px); } }
+.big { width: 100%; background: transparent; border: 0; border-bottom: 2px solid rgb(255 255 255 / .2); padding: .75rem 0; font-size: 1.5rem; color: #F2F4F1; transition: border-color .3s; }
+.big:focus { outline: none; border-color: #FFC928; }
+.tiles .chip span { border-radius: 1rem; min-height: 5.5rem; display: flex; align-items: flex-end; padding: 1rem; font-weight: 600; background-color: #232428; box-shadow: 0 7px 0 #0f1012; }
+.tiles .chip span:hover { transform: translateY(-5px) rotate(-1.5deg); box-shadow: 0 12px 0 #0f1012; }
+.tiles .chip input:checked + span { background: #FFC928; transform: translateY(5px); box-shadow: 0 2px 0 #a87f0d; }
+.float { animation: float 6s ease-in-out infinite; transform-style: preserve-3d; }
+@keyframes float { 50% { translate: 0 -16px; } }
+.ticket { transform-style: preserve-3d; transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -16deg)); transition: transform .25s ease-out; border-radius: 1.75rem; background: #F2F4F1; color: #1C1D20; box-shadow: 0 50px 70px -35px #000, -14px 14px 0 #FFC928; }
+.ticket > * { transform: translateZ(35px); }
+.launch { animation: launch 1.1s cubic-bezier(.6,-0.3,.8,.6) forwards; }
+@keyframes launch { to { transform: translate(40vw, -90vh) rotate(35deg) scale(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .step, .float, .launch { animation: none; } .ticket { transition: none; } }

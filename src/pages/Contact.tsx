@@ -25,6 +25,7 @@ const Contact = () => {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [trap, setTrap] = useState('');
+  const [step, setStep] = useState(0);
   const [params] = useSearchParams();
   const [formData, setFormData] = useState({
     name: '',
@@ -68,6 +69,7 @@ const Contact = () => {
       }
 
       setSent(true);
+      setStep(0);
 
       setFormData({
         name: '',
@@ -103,67 +105,113 @@ const Contact = () => {
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
-  const select = (field: 'budget' | 'timeline', label: string, options: string[][]) => (
-    <label className="block text-sm font-semibold">{label}
-      <select className="field" value={formData[field]} onChange={(e) => handleInputChange(field, e.target.value)}>
-        <option value="">Choose one (optional)</option>
-        {options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
-      </select>
-    </label>
+  const steps = ['What are we building?', 'Tell us the story.', 'Where do we reply?'];
+  const next = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (step < 2) setStep(step + 1);
+    else handleSubmit(e);
+  };
+  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 28}deg`);
+    e.currentTarget.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 20}deg`);
+  };
+  const choices = (field: 'budget' | 'timeline', label: string, options: string[][]) => (
+    <fieldset>
+      <legend className="mb-3 text-sm font-semibold opacity-70">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map(([value, name]) => (
+          <label key={value} className="chip">
+            <input type="radio" name={field} className="sr-only" checked={formData[field] === value} onChange={() => handleInputChange(field, value)} />
+            <span>{name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
-  const text = (field: 'name' | 'email' | 'company', label: string, type = 'text', required = true) => (
-    <label className="block text-sm font-semibold">{label}
-      <input className="field" type={type} name={field} autoComplete={field === 'company' ? 'organization' : field} required={required} maxLength={200}
-        value={formData[field]} onChange={(e) => handleInputChange(field, e.target.value)} />
-    </label>
-  );
+  const serviceName = serviceOptions.find(([v]) => v === formData.service)?.[1];
+  const ticket = [
+    ['Project', serviceName],
+    ['Budget', budgets.find(([v]) => v === formData.budget)?.[1]],
+    ['Timeline', timelines.find(([v]) => v === formData.timeline)?.[1]],
+    ['From', formData.name],
+  ];
 
   return (
     <div className="motion-home dark">
       <Navigation />
       <main>
-        <header className="container mx-auto grid items-center gap-8 px-4 pb-12 pt-32 md:grid-cols-2">
-          <div>
-            <h1 className="text-5xl md:text-7xl">Tell us what<strong>you’re building.</strong></h1>
-            <p className="mt-6 max-w-md text-lg opacity-80">Let’s turn your “it’s complicated” into “it just works.” We usually reply within 24 hours.</p>
-          </div>
-          <div className="keys3d" aria-hidden="true"><span>Say</span><span>Hi</span><span>↵</span></div>
-        </header>
-
-        <section className="container mx-auto grid gap-8 px-4 pb-24 lg:grid-cols-[1.6fr_1fr]">
-          <div className="rounded-3xl border border-white/10 bg-[#232428] p-6 md:p-10">
+        <section className="container mx-auto grid min-h-screen items-center gap-14 px-4 pb-20 pt-32 lg:grid-cols-[1.35fr_1fr]">
+          <div className="stage">
             {sent ? (
-              <div className="sent flex min-h-[28rem] flex-col items-center justify-center text-center" role="status">
-                <h2 className="text-4xl md:text-6xl">Message<strong>received.</strong></h2>
-                <p className="mt-5 opacity-80">We’ll get back to you faster than you can say “Hello World”.</p>
-                <button className="fx mt-8 rounded-full border border-[#FFC928] px-7 py-3.5 font-semibold" onClick={() => setSent(false)}>Send another</button>
+              <div className="step" role="status">
+                <h1 className="text-5xl md:text-7xl">It’s on<strong>its way.</strong></h1>
+                <p className="mt-6 text-lg opacity-80">We’ll get back to you faster than you can say “Hello World”.</p>
+                <button className="fx mt-8 rounded-full border border-[#FFC928] px-7 py-3.5 font-semibold" onClick={() => setSent(false)}>Start another</button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <fieldset>
-                  <legend className="mb-3 text-sm font-semibold">What do you need?</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {serviceOptions.map(([value, name]) => (
-                      <label key={value} className="chip">
-                        <input type="radio" name="service" value={value} required className="sr-only" checked={formData.service === value} onChange={() => handleInputChange('service', value)} />
-                        <span>{name}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                <div className="grid gap-5 md:grid-cols-2">{text('name', 'Name')}{text('email', 'Email', 'email')}</div>
-                {text('company', 'Company (optional)', 'text', false)}
-                <div className="grid gap-5 md:grid-cols-2">{select('budget', 'Budget', budgets)}{select('timeline', 'Timeline', timelines)}</div>
-                <label className="block text-sm font-semibold">Project details
-                  <textarea className="field" rows={5} required maxLength={5000} value={formData.message} onChange={(e) => handleInputChange('message', e.target.value)} />
-                </label>
+              <form onSubmit={next}>
+                <div className="mb-8 flex gap-2" role="progressbar" aria-label="Form progress" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
+                  {steps.map((t, i) => <span key={t} className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"><span className="block h-full bg-[#FFC928] transition-all duration-500" style={{ width: i <= step ? '100%' : 0 }} /></span>)}
+                </div>
+                <div key={step} className="step space-y-8">
+                  <h1 className="text-4xl md:text-6xl">{steps[step]}</h1>
+                  {step === 0 && (
+                    <fieldset className="tiles grid grid-cols-2 gap-4 md:grid-cols-4">
+                      <legend className="sr-only">Service</legend>
+                      {serviceOptions.map(([value, name]) => (
+                        <label key={value} className="chip">
+                          <input type="radio" name="service" required className="sr-only" checked={formData.service === value} onChange={() => handleInputChange('service', value)} />
+                          <span>{name}</span>
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
+                  {step === 1 && (
+                    <>
+                      <textarea className="big" rows={3} required autoFocus maxLength={5000} aria-label="Project details" placeholder="I want to build…" value={formData.message} onChange={(e) => handleInputChange('message', e.target.value)} />
+                      {choices('budget', 'Budget (optional)', budgets)}
+                      {choices('timeline', 'Timeline (optional)', timelines)}
+                    </>
+                  )}
+                  {step === 2 && (
+                    <>
+                      <input className="big" required autoFocus maxLength={200} autoComplete="name" aria-label="Your name" placeholder="Your name" value={formData.name} onChange={(e) => handleInputChange('name', e.target.value)} />
+                      <input className="big" type="email" required maxLength={200} autoComplete="email" aria-label="Email" placeholder="Email address" value={formData.email} onChange={(e) => handleInputChange('email', e.target.value)} />
+                      <input className="big" maxLength={200} autoComplete="organization" aria-label="Company (optional)" placeholder="Company (optional)" value={formData.company} onChange={(e) => handleInputChange('company', e.target.value)} />
+                    </>
+                  )}
+                </div>
                 <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={trap} onChange={(e) => setTrap(e.target.value)} />
-                <button type="submit" disabled={loading} className="enter">{loading ? 'Sending…' : 'Send enquiry ↵'}</button>
+                <div className="mt-10 flex items-center gap-4">
+                  {step > 0 && <button type="button" className="fx rounded-2xl border border-white/30 px-7 py-5 font-semibold" onClick={() => setStep(step - 1)}>Back</button>}
+                  <button type="submit" disabled={loading} className="enter">{loading ? 'Sending…' : step < 2 ? 'Continue' : 'Launch my project'}</button>
+                </div>
               </form>
             )}
           </div>
 
-          <aside className="space-y-4">
+          <div className="stage py-6" aria-hidden="true">
+            <div className={sent ? 'launch' : 'float'}>
+              <div className="ticket mx-auto max-w-sm p-8" onPointerMove={tilt} onPointerLeave={(e) => { e.currentTarget.style.removeProperty('--rx'); e.currentTarget.style.removeProperty('--ry'); }}>
+                <p className="text-3xl font-bold">Your project ticket</p>
+                <dl className="mt-8">
+                  {ticket.map(([label, value]) => (
+                    <div key={label} className="border-t-2 border-dashed border-[#1C1D20]/20 py-4">
+                      <dt className="text-sm opacity-60">{label}</dt>
+                      <dd className="truncate text-xl font-bold">{value || '…'}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="container mx-auto px-4 pb-24">
+          <h2 className="mb-8 text-3xl md:text-5xl">Rather just <strong>talk?</strong></h2>
+          <aside className="grid gap-4 md:grid-cols-3">
             {[
               { label: 'WhatsApp', value: contact.phone, href: contact.whatsapp },
               { label: 'Call us', value: contact.phone, href: contact.tel },
@@ -174,7 +222,7 @@ const Contact = () => {
                 <span className="mt-1 block break-all text-lg font-bold">{c.value}</span>
               </a>
             ))}
-            <div className="flex flex-wrap gap-3 pt-2 font-semibold">
+            <div className="flex flex-wrap gap-3 pt-2 font-semibold md:col-span-3">
               <button className="fx rounded-full border border-white/30 px-6 py-3" onClick={() => setOpen(true)}>Schedule a call</button>
               <button className="fx rounded-full border border-white/30 px-6 py-3" onClick={handleCoffeeChat}>Virtual coffee</button>
             </div>
