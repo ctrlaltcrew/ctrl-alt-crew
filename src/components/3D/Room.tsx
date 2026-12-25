@@ -1,6 +1,6 @@
-import { MutableRefObject, useLayoutEffect, useMemo, useRef } from 'react';
+import { MutableRefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { MeshReflectorMaterial, RoundedBox, Sparkles } from '@react-three/drei';
+import { RoundedBox, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 
 const Y = '#FFC928';
@@ -34,7 +34,7 @@ function Cap({ text, position, rotation }: { text: string; position: V; rotation
   const map = useMemo(() => legend(text), [text]);
   return (
     <group position={position} rotation={rotation}>
-      <RoundedBox args={[1.9, 1.05, 1.1]} radius={0.2} smoothness={5} castShadow>
+      <RoundedBox args={[1.9, 1.05, 1.1]} radius={0.2} smoothness={5}>
         <meshStandardMaterial color="#26272C" roughness={0.35} metalness={0.6} />
       </RoundedBox>
       <mesh position={[0, 0, 0.56]}><planeGeometry args={[1.7, 0.85]} /><meshBasicMaterial map={map} transparent toneMapped={false} /></mesh>
@@ -100,7 +100,7 @@ function Scene({ progress, still }: Props) {
   return (
     <>
       <group ref={stage}>
-        <instancedMesh ref={blocks} args={[undefined, undefined, N]} castShadow receiveShadow frustumCulled={false}>
+        <instancedMesh ref={blocks} args={[undefined, undefined, N]} frustumCulled={false}>
           <boxGeometry args={[0.38, 0.38, 0.38]} />
           <meshStandardMaterial roughness={0.4} metalness={0.45} />
         </instancedMesh>
@@ -111,25 +111,34 @@ function Scene({ progress, still }: Props) {
         </group>
       </group>
       <Beam />
-      <Sparkles count={160} position={[2.5, 1, 0]} scale={[5, 7, 3]} size={2.2} speed={still ? 0 : 0.25} color="#FFFFFF" />
-      <mesh position={[0, 0, -5]} receiveShadow><planeGeometry args={[50, 30]} /><meshStandardMaterial color="#35363A" roughness={1} /></mesh>
+      <Sparkles count={70} position={[2.5, 1, 0]} scale={[5, 7, 3]} size={2.2} speed={still ? 0 : 0.25} color="#FFFFFF" />
+      <mesh position={[0, 0, -5]}><planeGeometry args={[50, 30]} /><meshStandardMaterial color="#35363A" roughness={1} /></mesh>
       <mesh position={[0, -2.5, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[50, 20]} />
-        <MeshReflectorMaterial resolution={512} blur={[400, 100]} mixBlur={1} mixStrength={6} color="#17181B" roughness={0.8} metalness={0.5} mirror={0.5} />
+        <meshStandardMaterial color="#101114" roughness={0.6} metalness={0.4} />
       </mesh>
     </>
   );
 }
 
 export default function Room(props: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    io.observe(box.current!);
+    return () => io.disconnect();
+  }, []);
   return (
-    <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 0.5, 10], fov: 40 }} eventSource={document.body} eventPrefix="client">
+    <div ref={box} className="h-full w-full">
+    <Canvas frameloop={visible ? 'always' : 'never'} dpr={1} gl={{ powerPreference: 'high-performance' }} camera={{ position: [0, 0.5, 10], fov: 40 }} eventSource={document.body} eventPrefix="client">
       <color attach="background" args={['#1C1D20']} />
       <fog attach="fog" args={['#1C1D20', 10, 24]} />
       <ambientLight intensity={0.35} />
-      <spotLight position={[8, 8, 4]} angle={0.5} penumbra={0.9} intensity={600} color="#FFFFFF" castShadow />
+      <spotLight position={[8, 8, 4]} angle={0.5} penumbra={0.9} intensity={600} color="#FFFFFF" />
       <pointLight position={[-4, 1, 3]} intensity={12} color="#F2F4F1" />
       <Scene {...props} />
     </Canvas>
+    </div>
   );
 }

@@ -63,34 +63,34 @@
 
   .dark {
     /* Dark High-Contrast Minimalist Theme */
-    --background: 225 19% 4%;
+    --background: 225 7% 12%;
     --foreground: 216 33% 97%;
 
-    --card: 220 25% 8%;
+    --card: 225 7% 14%;
     --card-foreground: 0 0% 100%;
 
     --popover: 0 0% 0%;
     --popover-foreground: 0 0% 100%;
 
     /* Electric Blue primary */
-    --primary: 220 100% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 45 100% 58%;
+    --primary-foreground: 225 7% 12%;
 
-    --secondary: 220 25% 8%;
+    --secondary: 225 7% 16%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 10%;
     --muted-foreground: 216 14% 65%;
 
-    --accent: 0 0% 10%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 225 7% 20%;
+    --accent-foreground: 96 12% 95%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 15%;
     --input: 0 0% 15%;
-    --ring: 220 100% 50%;
+    --ring: 45 100% 58%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -216,4 +216,3 @@
     transform: translateY(0);
   }
 }
-.dark .text-primary { color: #5B8CFF; }

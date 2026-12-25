@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ThemeToggle } from '@/components/theme-toggle';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,7 +39,7 @@ const Navigation = () => {
             <img 
               src="/logo-grid.png" 
               alt="Ctrl Alt Crew" 
-              className="h-10 dark:invert transition-all duration-300 group-hover:scale-105" 
+              className="h-16 dark:invert transition-all duration-300 group-hover:scale-105" 
             />
           </Link>
 
@@ -60,10 +59,9 @@ const Navigation = () => {
               </Link>
             ))}
             <div className="ml-4 flex items-center space-x-2">
-              <ThemeToggle />
               <Button 
                 asChild 
-                className="font-semibold shadow-lg hover:shadow-xl transition-all"
+                variant="outline" className="rounded-full border-primary bg-transparent px-6 font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
               >
                 <Link to="/contact">Get Started</Link>
               </Button>
@@ -72,7 +70,6 @@ const Navigation = () => {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center space-x-2">
-            <ThemeToggle />
             <Button
               variant="ghost"
               size="sm"
