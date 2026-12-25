@@ -15,7 +15,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="px-4 min-h-screen flex items-center justify-center bg-background">
       <div className="text-center space-y-8">
         <KeyboardLogo size="lg" className="justify-center" />
         

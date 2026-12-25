@@ -217,8 +217,8 @@ const Contact = () => {
               { label: 'Call us', value: contact.phone, href: contact.tel },
               { label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
             ].map((c) => (
-              <a key={c.label} href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="post-card card block rounded-2xl bg-[#F2F4F1] p-6 text-[#1C1D20]">
-                <span className="text-sm opacity-60">{c.label}</span>
+              <a key={c.label} href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="block rounded-2xl transition-transform hover:-translate-y-2 focus-visible:-translate-y-2 bg-[#F2F4F1] p-6 text-[#1C1D20]">
+                <span className="block text-sm opacity-60">{c.label}</span>
                 <span className="mt-1 block break-all text-lg font-bold">{c.value}</span>
               </a>
             ))}

@@ -90,7 +90,7 @@ const BlogPost = () => {
     );
   }
 
-  if (!post) {
+  if (!post?.content) {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
