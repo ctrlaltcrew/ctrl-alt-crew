@@ -1,15 +1,20 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Brain, Bot, Code, Smartphone, Database, Zap, ArrowRight } from 'lucide-react';
+import { Component, lazy, ReactNode, Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import './Home.css';
 
-const Services = () => {
-  const services = [
+const ServiceModel = lazy(() => import('@/components/3D/ServiceModel'));
+
+class Safe extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
+const services = [
     {
-      icon: Brain,
+      id: "ai-ml",
       title: "AI & Data Science Solutions",
       description: "Machine learning models that actually learn (unlike some interns we've met)",
       features: [
@@ -22,7 +27,7 @@ const Services = () => {
       techStack: ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "Pandas"]
     },
     {
-      icon: Bot,
+      id: "chatbot",
       title: "RAG Pipelines & Chatbots",
       description: "Conversational AI so smart, they'll probably ask for vacation days",
       features: [
@@ -35,7 +40,7 @@ const Services = () => {
       techStack: ["OpenAI", "LangChain", "Vector DBs", "FastAPI", "React"]
     },
     {
-      icon: Code,
+      id: "web-dev",
       title: "Web Development",
       description: "Websites that work on everything except Internet Explorer (we have standards)",
       features: [
@@ -48,7 +53,7 @@ const Services = () => {
       techStack: ["React", "Node.js", "TypeScript", "Tailwind", "PostgreSQL"]
     },
     {
-      icon: Smartphone,
+      id: "mobile-app",
       title: "Mobile Applications",
       description: "Apps so intuitive, even your parents won't need tech support",
       features: [
@@ -61,7 +66,7 @@ const Services = () => {
       techStack: ["React Native", "Flutter", "Swift", "Kotlin", "Firebase"]
     },
     {
-      icon: Database,
+      id: "data-engineering",
       title: "Data Engineering",
       description: "Turning your data chaos into organized digital zen",
       features: [
@@ -74,7 +79,7 @@ const Services = () => {
       techStack: ["Apache Airflow", "Spark", "Kafka", "dbt", "Snowflake"]
     },
     {
-      icon: Zap,
+      id: "automation",
       title: "Automation & Integration",
       description: "Because repetitive tasks are for robots (literal ones)",
       features: [
@@ -88,139 +93,96 @@ const Services = () => {
     }
   ];
 
+const steps = [
+  ['Discovery', 'We analyze your business needs and map out a clear roadmap.'],
+  ['Planning', 'Blueprints and technical specifications that scale.'],
+  ['Development', 'Clean code, solid architecture and rapid iterations.'],
+  ['Launch', 'Smooth deployment, monitoring and continuous improvement.'],
+];
+
+const Services = () => {
+  const [active, setActive] = useState(0);
+  const [still] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  useEffect(() => {
+    const current = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
+    }), { rootMargin: '-60% 0px -35% 0px' });
+    const reveal = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('[data-index]').forEach((el) => current.observe(el));
+    document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+    return () => { current.disconnect(); reveal.disconnect(); };
+  }, []);
+
+  const jump = (i: number) => document.getElementById(services[i].id)?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="motion-home dark">
       <Navigation />
-      
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-background border-b-2 border-border">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]"></div>
-        
-        <div className="container mx-auto px-4 text-center relative z-10 py-16">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 uppercase tracking-tighter text-foreground">
-            Our <span className="text-primary">Services.</span>
-          </h1>
-          <p className="text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto font-light tracking-wide">
-            From "Hello World" to "Holy World, that's amazing!" – we engineer digital excellence.
-          </p>
-        </div>
-      </section>
-
-      {/* Services Grid */}
-      <section className="py-24 bg-background border-b-2 border-border">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => (
-              <Card key={index} className="rounded-none border-2 border-border bg-background hover:border-primary transition-all duration-300 group shadow-none">
-                <CardHeader className="pb-4">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="p-3 bg-secondary group-hover:bg-primary/10 transition-colors">
-                      <service.icon className="h-8 w-8 text-foreground group-hover:text-primary transition-colors" />
-                    </div>
-                    <span className="text-6xl font-black text-border opacity-50 group-hover:text-primary group-hover:opacity-20 transition-colors">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <CardTitle className="text-2xl font-black uppercase tracking-tight text-foreground">
-                    {service.title}
-                  </CardTitle>
-                  <p className="text-muted-foreground font-light leading-relaxed mt-2">
-                    {service.description}
-                  </p>
-                </CardHeader>
-                
-                <CardContent>
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="font-bold text-sm mb-3 text-foreground uppercase tracking-wider">What We Deliver:</h4>
-                      <ul className="space-y-2">
-                        {service.features.map((feature, i) => (
-                          <li key={i} className="text-sm text-muted-foreground flex items-start group-hover:text-foreground transition-colors">
-                            <ArrowRight className="h-4 w-4 mr-2 text-primary mt-0.5 flex-shrink-0" />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    
-                    <div>
-                      <h4 className="font-bold text-sm mb-3 text-foreground uppercase tracking-wider">Tech Stack:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {service.techStack.map((tech, i) => (
-                          <Badge key={i} variant="outline" className="rounded-none border-border bg-secondary text-secondary-foreground hover:border-primary transition-colors">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+      <main>
+        <header className="container mx-auto px-4 pb-10 pt-36">
+          <h1 className="text-5xl md:text-7xl">What can we<strong>build for you?</strong></h1>
+          <p className="mt-6 max-w-xl text-lg opacity-80">From “Hello World” to “Holy World, that’s amazing!” Pick a service or keep scrolling.</p>
+          <nav className="mt-8 flex flex-wrap gap-3" aria-label="Services">
+            {services.map((s, i) => (
+              <button key={s.id} onClick={() => jump(i)} aria-current={active === i} className="fx rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold aria-[current=true]:border-[#FFC928] aria-[current=true]:text-[#FFC928] hover:!text-[#1C1D20]">{s.title}</button>
             ))}
-          </div>
-        </div>
-      </section>
+          </nav>
+        </header>
 
-      {/* Process Section */}
-      <section className="py-24 bg-secondary">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b-2 border-border pb-8">
-            <h2 className="text-4xl md:text-6xl font-black tracking-tighter uppercase text-foreground">Our Process.</h2>
-            <p className="text-lg text-muted-foreground font-light mt-4 md:mt-0 max-w-md">
-              A systematic approach to building robust software. Like debugging, but with more coffee and fewer tears.
-            </p>
+        {/* overflow must stay visible here, or the 3D panel stops sticking */}
+        <section className="container mx-auto px-4 md:grid md:grid-cols-2 md:gap-10">
+          <div className="sticky top-16 z-10 h-[34vh] bg-[#1C1D20] md:order-2 md:top-0 md:h-screen md:bg-transparent" aria-hidden="true">
+            <Safe><Suspense fallback={null}><ServiceModel active={active} still={still} /></Suspense></Safe>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { title: "Discovery", desc: "We analyze your business needs and architect a precise roadmap." },
-              { title: "Planning", desc: "Strategic blueprints and technical specifications that scale." },
-              { title: "Development", desc: "Clean code, robust architecture, and rapid iterations." },
-              { title: "Launch", desc: "Seamless deployment, monitoring, and continuous optimization." }
-            ].map((step, i) => (
-              <div key={i} className="p-8 bg-background border-2 border-border hover:border-primary transition-all duration-300 group">
-                <div className="text-6xl font-black text-border mb-6 group-hover:text-primary transition-colors">
-                  0{i + 1}
+          <div>
+            {services.map((s, i) => (
+              <article key={s.id} id={s.id} data-index={i} className="flex min-h-[85vh] flex-col justify-center py-12">
+                <h2 className="text-3xl md:text-5xl">{s.title}</h2>
+                <p className="mt-4 text-lg opacity-80">{s.description}</p>
+                <ul className="mt-8">
+                  {s.features.map((f) => <li key={f} className="border-t border-white/10 py-3 transition-all hover:pl-3 hover:text-[#FFC928]">{f}</li>)}
+                </ul>
+                <ul className="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Tech stack">
+                  {s.techStack.map((t) => <li key={t} className="rounded-md bg-white/10 px-3 py-1.5 transition-transform hover:-translate-y-1">{t}</li>)}
+                </ul>
+                <div className="mt-8">
+                  <Link to={`/contact?service=${s.id}`} className="fx rounded-full border border-[#FFC928] px-7 py-3.5 font-semibold">Ask about this</Link>
                 </div>
-                <h3 className="text-2xl font-black mb-4 uppercase text-foreground">{step.title}</h3>
-                <p className="text-muted-foreground font-light">
-                  {step.desc}
-                </p>
-              </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <section className="py-32 bg-foreground text-background">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl sm:text-5xl md:text-7xl font-black mb-8 uppercase tracking-tighter">
-            Ready to Start?
-          </h2>
-          <p className="text-lg sm:text-xl md:text-2xl mb-12 max-w-2xl mx-auto font-light opacity-80">
-            Let's turn your "wouldn't it be cool if..." into "wow, you actually built that!"
-          </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button 
-              asChild 
-              size="lg" 
-              className="bg-primary text-primary-foreground hover:bg-background hover:text-foreground text-lg px-10 py-8 rounded-none font-black tracking-widest uppercase transition-colors"
-            >
-              <Link to="/contact">Launch Project</Link>
-            </Button>
-            <Button 
-              asChild 
-              variant="outline" 
-              size="lg"
-              className="bg-transparent border-2 border-background text-background hover:bg-background hover:text-foreground text-lg px-10 py-8 rounded-none font-black tracking-widest uppercase transition-colors"
-            >
-              <Link to="/portfolio">See Our Work</Link>
-            </Button>
+        <section className="bg-[#F2F4F1] py-28 text-[#1C1D20]">
+          <div className="container mx-auto px-4">
+            <h2 className="reveal mb-4 text-4xl md:text-6xl">Our process</h2>
+            <p className="reveal mb-14 opacity-70">Like debugging, but with more coffee and fewer tears.</p>
+            <ol className="grid gap-6 md:grid-cols-4">
+              {steps.map(([name, text], i) => (
+                <li key={name} className="reveal" style={{ transitionDelay: `${i * 0.1}s` }}>
+                  <div className="card h-full rounded-2xl bg-[#1C1D20] p-7 text-[#F2F4F1]">
+                    <span className="text-5xl font-bold text-[#FFC928]">{i + 1}</span>
+                    <h3 className="mb-2 mt-10 text-xl font-semibold">{name}</h3>
+                    <p className="opacity-70">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
+        <section className="reveal container mx-auto px-4 py-28 text-center">
+          <h2 className="text-5xl md:text-7xl">Ready to<strong>start?</strong></h2>
+          <p className="mt-6 opacity-80">Let’s turn your “wouldn’t it be cool if…” into “wow, you actually built that!”</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4 font-semibold">
+            <Link to="/contact" className="fx solid rounded-full border border-transparent px-8 py-4">Start a project</Link>
+            <Link to="/portfolio" className="fx rounded-full border border-white/30 px-8 py-4">See our work</Link>
+          </div>
+        </section>
+      </main>
       <Footer />
     </div>
   );

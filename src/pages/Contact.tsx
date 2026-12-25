@@ -1,5 +1,6 @@
 import { contact } from '@/config/contact';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,11 +18,12 @@ import { handleError, USER_ERRORS } from '@/lib/errorHandler';
 const Contact = () => {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [params] = useSearchParams();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
-    service: '',
+    service: params.get('service') ?? '',
     budget: '',
     message: '',
     timeline: ''
@@ -168,7 +170,7 @@ const Contact = () => {
                   
                   <div className="space-y-3">
                     <Label htmlFor="service" className="text-foreground uppercase font-bold tracking-widest text-xs">Service Needed *</Label>
-                    <Select onValueChange={(value) => handleInputChange('service', value)} required>
+                    <Select value={formData.service} onValueChange={(value) => handleInputChange('service', value)} required>
                       <SelectTrigger className="bg-transparent border-2 border-border rounded-none h-14 text-foreground focus:ring-0 focus:border-primary transition-colors">
                         <SelectValue placeholder="Select a service" />
                       </SelectTrigger>
