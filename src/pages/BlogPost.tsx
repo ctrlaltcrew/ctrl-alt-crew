@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet";
 import DOMPurify from "isomorphic-dompurify";
 import { handleError, USER_ERRORS } from "@/lib/errorHandler";
+import "./Home.css";
+import "./Blog.css";
 
 interface BlogPost {
   id: string;
@@ -25,8 +27,20 @@ const BlogPost = () => {
   const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, [post]);
+
   useEffect(() => {
     if (slug) {
+      setLoading(true);
       fetchPost();
     }
   }, [slug]);
@@ -112,10 +126,11 @@ const BlogPost = () => {
         {post.cover_image && <meta property="og:image" content={post.cover_image} />}
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <div className="motion-home dark min-h-screen">
+        <div ref={bar} className="progress" aria-hidden="true" />
         <Navigation />
 
-        <main className="container mx-auto px-4 sm:px-6 lg:px-12 py-20">
+        <main className="container mx-auto px-4 sm:px-6 lg:px-12 pt-32 pb-20">
           <article className="max-w-4xl mx-auto">
             <Button asChild variant="ghost" className="mb-8">
               <Link to="/blog">
@@ -125,7 +140,7 @@ const BlogPost = () => {
             </Button>
 
             <div className="mb-8 animate-slide-up">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 font-mono">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl mb-6">
                 {post.title}
               </h1>
 
@@ -152,7 +167,7 @@ const BlogPost = () => {
             </div>
 
             <div
-              className="prose prose-invert max-w-none mb-12"
+              className="article mb-12"
               dangerouslySetInnerHTML={{ 
                 __html: DOMPurify.sanitize(post.content, {
                   ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'u', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'blockquote', 'code', 'pre', 'img', 'div', 'span'],

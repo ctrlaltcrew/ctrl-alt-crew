@@ -1,0 +1,23 @@
+.pages { perspective: 900px; position: relative; height: 16rem; }
+.pages span { position: absolute; left: 50%; top: 50%; width: 9rem; height: 12rem; margin: -6rem 0 0 -4.5rem; border-radius: 1rem; background: #F2F4F1; box-shadow: 0 30px 40px -20px #000; animation: drift 6s ease-in-out infinite alternate; }
+.pages span::before { content: ""; position: absolute; inset: 1.25rem 1rem; background: repeating-linear-gradient(#1C1D20 0 6px, transparent 6px 22px); opacity: .25; }
+.pages span:nth-child(1) { --x: -6rem; --r: 35deg; background: #44464E; }
+.pages span:nth-child(2) { --x: 6rem; --r: -35deg; background: #FFC928; animation-delay: -3s; }
+.pages span:nth-child(3) { --x: 0rem; --r: -10deg; animation-delay: -1.5s; }
+@keyframes drift { from { transform: translate3d(var(--x), 10px, 0) rotateY(var(--r)) rotateZ(-4deg); } to { transform: translate3d(var(--x), -14px, 30px) rotateY(calc(var(--r) * -.4)) rotateZ(4deg); } }
+.post { display: block; height: 100%; border-radius: 1.25rem; overflow: hidden; background: #232428; border: 1px solid rgb(255 255 255 / .1); transition: transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .45s, border-color .3s; }
+.post:is(:hover, :focus-visible) { transform: perspective(900px) rotateX(5deg) translateY(-12px); box-shadow: 0 35px 45px -25px #000; border-color: #FFC928; }
+.post .cover { transition: transform .6s; }
+.post:hover .cover { transform: scale(1.07); }
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: #FFC928; transform-origin: left; z-index: 60; }
+.article { font-size: 1.125rem; line-height: 1.8; overflow-wrap: break-word; }
+.article :is(p, ul, ol, blockquote, pre, img) { margin-bottom: 1.4rem; }
+.article :is(h1, h2, h3, h4) { margin: 2.5rem 0 1rem; font-weight: 700; line-height: 1.25; font-size: 1.5rem; }
+.article h1, .article h2 { font-size: 2rem; }
+.article ul { list-style: disc; padding-left: 1.5rem; }
+.article ol { list-style: decimal; padding-left: 1.5rem; }
+.article a { color: #FFC928; text-decoration: underline; }
+.article blockquote { border-left: 3px solid #FFC928; padding-left: 1.25rem; opacity: .85; }
+.article pre { background: #101114; padding: 1.25rem; border-radius: .75rem; overflow-x: auto; font-size: .95rem; }
+.article img { max-width: 100%; border-radius: .75rem; }
+@media (prefers-reduced-motion: reduce) { .pages span { animation: none; transform: translateX(var(--x)) rotateY(var(--r)); } .post, .post .cover { transition: none; } }

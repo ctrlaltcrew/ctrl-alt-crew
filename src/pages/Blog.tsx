@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, ArrowRight } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import "./Home.css";
+import "./Blog.css";
 import { Helmet } from "react-helmet";
 import { handleError, USER_ERRORS } from "@/lib/errorHandler";
 
@@ -20,6 +22,8 @@ interface BlogPost {
 const Blog = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     fetchPosts();
@@ -36,6 +40,7 @@ const Blog = () => {
       if (error) throw error;
       setPosts(data || []);
     } catch (error) {
+      setFailed(true);
       handleError(error, USER_ERRORS.LOAD_FAILED);
     } finally {
       setLoading(false);
@@ -55,6 +60,8 @@ const Blog = () => {
     });
   };
 
+  const shown = posts.filter((p) => p.title.toLowerCase().includes(query.trim().toLowerCase()));
+
   return (
     <>
       <Helmet>
@@ -65,84 +72,55 @@ const Blog = () => {
         />
       </Helmet>
 
-      <div className="min-h-screen bg-background font-sans flex flex-col">
+      <div className="motion-home dark min-h-screen">
         <Navigation />
-
-        {/* Hero Section */}
-        <section className="relative pt-32 pb-20 overflow-hidden bg-background border-b-2 border-border">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]"></div>
-          
-          <div className="container mx-auto px-4 text-center relative z-10 py-16">
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 uppercase tracking-tighter text-foreground">
-              Tech <span className="text-primary">Chronicles.</span>
-            </h1>
-            <p className="text-lg md:text-2xl text-muted-foreground max-w-3xl mx-auto font-light tracking-wide">
-              Exploring AI, innovation, and the absolute bleeding edge of the future.
-            </p>
-          </div>
-        </section>
-
-        <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-24 flex-grow">
-          {loading ? (
-            <div className="flex justify-center items-center min-h-[400px]">
-              <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <main>
+          <header className="container mx-auto grid items-center gap-8 px-4 pb-12 pt-32 md:grid-cols-2">
+            <div>
+              <h1 className="text-5xl md:text-7xl">Notes from<strong>the keyboard.</strong></h1>
+              <p className="mt-6 max-w-md text-lg opacity-80">AI, software and the things we learn while building.</p>
+              {posts.length > 1 && (
+                <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search articles" aria-label="Search articles"
+                  className="mt-8 w-full max-w-sm rounded-full border border-white/25 bg-white/5 px-6 py-3.5 outline-none focus:border-[#FFC928]" />
+              )}
             </div>
-          ) : posts.length === 0 ? (
-            <div className="text-center py-32 px-4 border-2 border-dashed border-border bg-secondary">
-              <p className="text-xl md:text-2xl text-muted-foreground font-black uppercase tracking-widest">
-                No articles yet. The compiler is still running...
+            <div className="pages hidden md:block" aria-hidden="true"><span /><span /><span /></div>
+          </header>
+
+          <section className="container mx-auto px-4 pb-28 pt-8">
+            {loading ? (
+              <div className="flex min-h-[20rem] items-center justify-center" role="status" aria-label="Loading articles">
+                <Loader2 className="h-12 w-12 animate-spin text-primary" />
+              </div>
+            ) : shown.length === 0 ? (
+              <p className="rounded-2xl border border-dashed border-white/25 px-6 py-24 text-center text-xl" role="status">
+                {failed ? "Articles couldn’t load. Please refresh and try again." : query ? "No articles match your search." : "No articles yet. The compiler is still running…"}
               </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {posts.map((post) => (
-                <Link
-                  key={post.id}
-                  to={`/blog/${post.slug}`}
-                  className="group flex flex-col"
-                >
-                  <article className="bg-background border-2 border-border hover:border-primary transition-colors duration-300 h-full flex flex-col">
-                    {post.cover_image ? (
-                      <div className="relative h-64 overflow-hidden border-b-2 border-border">
-                        <img
-                          src={post.cover_image}
-                          alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 grayscale group-hover:grayscale-0"
-                          loading="lazy"
-                        />
+            ) : (
+              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {shown.map((post, i) => (
+                  <article key={post.id} className={i === 0 ? "md:col-span-2 lg:col-span-3" : ""}>
+                    <Link to={`/blog/${post.slug}`} className={`post ${i === 0 ? "md:grid md:grid-cols-2" : ""}`}>
+                      <div className={`overflow-hidden ${i === 0 ? "h-64 md:h-full md:min-h-[22rem]" : "h-52"}`}>
+                        {post.cover_image ? (
+                          <img src={post.cover_image} alt="" loading="lazy" className="cover h-full w-full object-cover" />
+                        ) : (
+                          <div className="cover flex h-full items-center justify-center bg-[#FFC928] text-4xl font-bold text-[#1C1D20]" aria-hidden="true">CTRL ALT</div>
+                        )}
                       </div>
-                    ) : (
-                      <div className="h-48 border-b-2 border-border bg-secondary flex items-center justify-center">
-                         <span className="text-4xl font-black text-muted-foreground opacity-20">CTRL ALT</span>
+                      <div className="p-8">
+                        <p className="text-sm opacity-60">{post.author}, {formatDate(post.created_at)}</p>
+                        <h2 className={`mt-3 ${i === 0 ? "text-3xl md:text-5xl" : "text-2xl"}`}>{post.title}</h2>
+                        <p className="mt-4 opacity-75">{getExcerpt(post.content)}</p>
+                        <span className="mt-6 inline-block font-semibold text-primary">Read article</span>
                       </div>
-                    )}
-
-                    <div className="p-8 flex-1 flex flex-col">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
-                        <span>{post.author}</span>
-                        <span className="text-primary">•</span>
-                        <time>{formatDate(post.created_at)}</time>
-                      </div>
-
-                      <h2 className="text-2xl font-black mb-4 uppercase tracking-tight text-foreground group-hover:text-primary transition-colors">
-                        {post.title}
-                      </h2>
-
-                      <p className="text-muted-foreground font-light flex-1 mb-8 leading-relaxed">
-                        {getExcerpt(post.content)}
-                      </p>
-
-                      <div className="flex items-center text-foreground font-black uppercase tracking-widest text-sm group-hover:text-primary transition-colors">
-                        Read Article <ArrowRight className="ml-2 w-4 h-4" />
-                      </div>
-                    </div>
+                    </Link>
                   </article>
-                </Link>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </section>
         </main>
-
         <Footer />
       </div>
     </>
