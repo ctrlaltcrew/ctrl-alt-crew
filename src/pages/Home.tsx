@@ -78,7 +78,7 @@ const Home = () => {
                   <span className="line"><strong>{c.key}</strong></span>
                 </h1>
                 <p className="mt-6 max-w-sm text-lg">{c.text}</p>
-                <Link to="/contact" className="mt-8 inline-block rounded-full border border-[#FFC928] px-8 py-4 font-semibold transition-colors hover:bg-[#FFC928] hover:text-[#1C1D20]">
+                <Link to="/contact" className="fx mt-8 rounded-full border border-[#FFC928] px-8 py-4 font-semibold">
                   Start a project
                 </Link>
               </div>
@@ -106,10 +106,12 @@ const Home = () => {
             <h2 className="reveal mb-14 text-4xl md:text-6xl">How a project runs</h2>
             <ol className="grid gap-6 md:grid-cols-4">
               {steps.map(([name, text], i) => (
-                <li key={name} className="reveal rounded-2xl bg-[#1C1D20] p-7 text-[#F2F4F1]" style={{ transitionDelay: `${i * 0.1}s` }}>
+                <li key={name} className="reveal" style={{ transitionDelay: `${i * 0.1}s` }}>
+                  <div className="card h-full rounded-2xl bg-[#1C1D20] p-7 text-[#F2F4F1]">
                   <span className="text-5xl font-bold text-[#FFC928]">{i + 1}</span>
                   <h3 className="mb-2 mt-10 text-2xl font-semibold">{name}</h3>
                   <p className="opacity-70">{text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -120,9 +122,9 @@ const Home = () => {
           <div className="reveal">
             <h2 className="text-5xl md:text-7xl">Have an idea?<strong>Let’s build it.</strong></h2>
             <div className="mt-10 flex flex-wrap gap-4 font-semibold">
-              <Link to="/contact" className="rounded-full bg-[#FFC928] px-8 py-4 text-[#1C1D20]">Start a project</Link>
-              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/30 px-8 py-4">WhatsApp us</a>
-              <Link to="/portfolio" className="rounded-full border border-white/30 px-8 py-4">See our work</Link>
+              <Link to="/contact" className="fx solid rounded-full border border-transparent px-8 py-4">Start a project</Link>
+              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="fx rounded-full border border-white/30 px-8 py-4">WhatsApp us</a>
+              <Link to="/portfolio" className="fx rounded-full border border-white/30 px-8 py-4">See our work</Link>
             </div>
             <p className="mt-8 flex flex-wrap gap-x-8 gap-y-2 opacity-70">
               <a href={`mailto:${contact.email}`}>{contact.email}</a>

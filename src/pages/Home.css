@@ -13,3 +13,23 @@
 .row { transition: padding .4s, background-color .4s, color .4s; }
 .row:hover, .row:focus-visible { background: #F2F4F1; color: #1C1D20; padding-left: 2rem; padding-right: 2rem; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .row { transition: none; } }
+
+/* Buttons: yellow fill rises, button lifts, then presses like a key. */
+.motion-home .fx, .motion-home nav a[href="/contact"] { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s, color .3s, border-color .3s; }
+.motion-home .fx::before, .motion-home nav a[href="/contact"]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FFC928; transform: translateY(101%); transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.motion-home .fx:is(:hover, :focus-visible), .motion-home nav a[href="/contact"]:is(:hover, :focus-visible) { color: #1C1D20; border-color: #FFC928; transform: translateY(-4px); box-shadow: 0 12px 28px -10px #FFC928; }
+.motion-home .fx:hover::before, .motion-home .fx:focus-visible::before, .motion-home nav a[href="/contact"]:hover::before, .motion-home nav a[href="/contact"]:focus-visible::before { transform: none; }
+.motion-home .fx:active, .motion-home nav a[href="/contact"]:active { transform: translateY(2px) scale(.95); box-shadow: none; transition-duration: .08s; }
+.motion-home .fx.solid { background: #F2F4F1; color: #1C1D20; }
+/* Menu links: underline draws in. */
+.motion-home nav .items-center > a:not([href="/contact"]):not(.group) { background-image: linear-gradient(#FFC928, #FFC928); background-repeat: no-repeat; background-position: 50% calc(100% - 4px); background-size: 0 2px; transition: background-size .3s, color .3s, transform .3s; }
+.motion-home nav .items-center > a:not([href="/contact"]):not(.group):hover { background-size: 60% 2px; transform: translateY(-2px); }
+/* Service rows and process cards. */
+.row.reveal { transition: opacity .8s, transform 1s cubic-bezier(.16,1,.3,1), padding .4s, background-color .4s, color .4s; }
+.row > span:first-child::after { content: "→"; display: inline-block; margin-left: .75rem; opacity: 0; transform: translateX(-20px); transition: .35s; }
+.row:is(:hover, :focus-visible) > span:first-child::after { opacity: 1; transform: none; }
+.card { transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s; }
+.card:hover { transform: perspective(700px) rotateX(6deg) translateY(-12px); box-shadow: 0 30px 40px -20px rgb(0 0 0 / .6); }
+.card > span { display: inline-block; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+.card:hover > span { transform: scale(1.35) rotate(-8deg); }
+@media (prefers-reduced-motion: reduce) { .motion-home a, .motion-home a::before, .card, .card > span { transition: none !important; } }

@@ -32,12 +32,22 @@ function legend(text: string) {
 
 function Cap({ text, position, rotation }: { text: string; position: V; rotation: V }) {
   const map = useMemo(() => legend(text), [text]);
+  const key = useRef<THREE.Group>(null);
+  const [hover, setHover] = useState(false);
+  const [down, setDown] = useState(false);
+  useFrame((_, d) => {
+    const g = key.current!;
+    g.position.z = THREE.MathUtils.damp(g.position.z, down ? -0.35 : hover ? 0.5 : 0, 12, d);
+    g.scale.setScalar(THREE.MathUtils.damp(g.scale.x, hover ? 1.1 : 1, 12, d));
+  });
   return (
     <group position={position} rotation={rotation}>
+    <group ref={key} onPointerOver={(e) => { e.stopPropagation(); setHover(true); }} onPointerOut={() => { setHover(false); setDown(false); }} onPointerDown={() => setDown(true)} onPointerUp={() => setDown(false)}>
       <RoundedBox args={[1.9, 1.05, 1.1]} radius={0.2} smoothness={5}>
         <meshStandardMaterial color="#26272C" roughness={0.35} metalness={0.6} />
       </RoundedBox>
       <mesh position={[0, 0, 0.56]}><planeGeometry args={[1.7, 0.85]} /><meshBasicMaterial map={map} transparent toneMapped={false} /></mesh>
+    </group>
     </group>
   );
 }
