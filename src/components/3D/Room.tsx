@@ -24,7 +24,7 @@ function legend(text: string) {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 256;
   const g = c.getContext('2d')!;
-  g.fillStyle = Y; g.font = '700 110px Montserrat, sans-serif';
+  g.fillStyle = '#FFFFFF'; g.font = '700 110px Montserrat, sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(text, 256, 128);
   return new THREE.CanvasTexture(c);
@@ -49,7 +49,7 @@ function Beam() {
       <planeGeometry args={[6, 14]} />
       <shaderMaterial transparent depthWrite={false} blending={THREE.AdditiveBlending}
         vertexShader="varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }"
-        fragmentShader="varying vec2 v; void main(){ float w=mix(.5,.16,v.y); float e=smoothstep(w,w*.35,abs(v.x-.5)); gl_FragColor=vec4(1.,.8,.4,e*.2*smoothstep(0.,.35,v.y)); }" />
+        fragmentShader="varying vec2 v; void main(){ float w=mix(.5,.16,v.y); float e=smoothstep(w,w*.35,abs(v.x-.5)); gl_FragColor=vec4(.92,.95,1.,e*.16*smoothstep(0.,.35,v.y)); }" />
     </mesh>
   );
 }
@@ -111,7 +111,7 @@ function Scene({ progress, still }: Props) {
         </group>
       </group>
       <Beam />
-      <Sparkles count={160} position={[2.5, 1, 0]} scale={[5, 7, 3]} size={2.2} speed={still ? 0 : 0.25} color="#FFE3A0" />
+      <Sparkles count={160} position={[2.5, 1, 0]} scale={[5, 7, 3]} size={2.2} speed={still ? 0 : 0.25} color="#FFFFFF" />
       <mesh position={[0, 0, -5]} receiveShadow><planeGeometry args={[50, 30]} /><meshStandardMaterial color="#35363A" roughness={1} /></mesh>
       <mesh position={[0, -2.5, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[50, 20]} />
@@ -127,7 +127,7 @@ export default function Room(props: Props) {
       <color attach="background" args={['#1C1D20']} />
       <fog attach="fog" args={['#1C1D20', 10, 24]} />
       <ambientLight intensity={0.35} />
-      <spotLight position={[8, 8, 4]} angle={0.5} penumbra={0.9} intensity={600} color="#FFD58A" castShadow />
+      <spotLight position={[8, 8, 4]} angle={0.5} penumbra={0.9} intensity={600} color="#FFFFFF" castShadow />
       <pointLight position={[-4, 1, 3]} intensity={12} color="#F2F4F1" />
       <Scene {...props} />
     </Canvas>

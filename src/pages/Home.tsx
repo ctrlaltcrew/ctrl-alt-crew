@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import './Home.css';
+import { contact } from '@/config/contact';
 
 const Room = lazy(() => import('@/components/3D/Room'));
 
@@ -18,6 +19,20 @@ const chapters = [
   { title: 'Screens people', key: 'enjoy.', text: 'Web and mobile applications built to be fast and clear.' },
   { title: 'Busywork,', key: 'on a loop.', text: 'Automation and integrations that take repetitive tasks off your team.' },
   { title: 'Your idea next.', key: 'Press enter.', text: 'Tell us what you want built.' },
+];
+
+const services = [
+  ['AI and data science', 'Models, forecasts and insight from your data.'],
+  ['Chatbots and RAG', 'Assistants that answer from your own documents.'],
+  ['Web and mobile apps', 'Products that are fast and easy to use.'],
+  ['Automation', 'Connected tools that do the repetitive work.'],
+];
+
+const steps = [
+  ['Discover', 'We learn the problem and agree what success looks like.'],
+  ['Design', 'You see screens and flows before we build them.'],
+  ['Build', 'We develop in stages so you can follow progress.'],
+  ['Support', 'We launch, watch and keep improving.'],
 ];
 
 const Home = () => {
@@ -36,6 +51,14 @@ const Home = () => {
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
     return () => removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   const c = chapters[active];
@@ -69,10 +92,42 @@ const Home = () => {
           </div>
         </section>
         <section className="container mx-auto px-4 py-28">
-          <h2 className="text-6xl md:text-8xl">See what<br />we build.</h2>
-          <div className="mt-10 flex flex-wrap gap-8 text-xl font-bold underline underline-offset-8">
-            <Link to="/portfolio">Our work</Link>
-            <Link to="/services">All services</Link>
+          <h2 className="reveal mb-14 text-4xl md:text-6xl">What we <strong>build</strong></h2>
+          {services.map(([name, text]) => (
+            <Link key={name} to="/services" className="reveal row grid gap-2 border-t border-white/15 py-8 md:grid-cols-2 md:items-center">
+              <span className="text-2xl font-semibold md:text-4xl">{name}</span>
+              <span className="opacity-70">{text}</span>
+            </Link>
+          ))}
+        </section>
+
+        <section className="bg-[#F2F4F1] py-28 text-[#1C1D20]">
+          <div className="container mx-auto px-4">
+            <h2 className="reveal mb-14 text-4xl md:text-6xl">How a project runs</h2>
+            <ol className="grid gap-6 md:grid-cols-4">
+              {steps.map(([name, text], i) => (
+                <li key={name} className="reveal rounded-2xl bg-[#1C1D20] p-7 text-[#F2F4F1]" style={{ transitionDelay: `${i * 0.1}s` }}>
+                  <span className="text-5xl font-bold text-[#FFC928]">{i + 1}</span>
+                  <h3 className="mb-2 mt-10 text-2xl font-semibold">{name}</h3>
+                  <p className="opacity-70">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="container mx-auto px-4 py-32">
+          <div className="reveal">
+            <h2 className="text-5xl md:text-7xl">Have an idea?<strong>Let’s build it.</strong></h2>
+            <div className="mt-10 flex flex-wrap gap-4 font-semibold">
+              <Link to="/contact" className="rounded-full bg-[#FFC928] px-8 py-4 text-[#1C1D20]">Start a project</Link>
+              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/30 px-8 py-4">WhatsApp us</a>
+              <Link to="/portfolio" className="rounded-full border border-white/30 px-8 py-4">See our work</Link>
+            </div>
+            <p className="mt-8 flex flex-wrap gap-x-8 gap-y-2 opacity-70">
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={contact.tel}>{contact.phone}</a>
+            </p>
           </div>
         </section>
       </main>
